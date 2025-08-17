@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College Attendance - Login</title>
+    <style>
+        /* Aapke diye styled CSS yahin ya alag CSS file se load */
+        body {
+            background: #101528;
+            margin: 0; padding: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+        }
+        .centered-box {
+            max-width: 370px;
+            margin: 60px auto 0;
+            background: #192139;
+            border-radius: 18px;
+            box-shadow: 0 8px 45px #00ffcc2a;
+            padding: 35px 30px 30px 30px;
+        }
+        .header-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .login-title, .signup-link {
+            padding: 7px 22px;
+            border-radius: 24px;
+            font-weight: 600;
+            font-size: 18px;
+            border: none;
+            outline: none;
+            margin: 0 5px;
+        }
+        .login-title {
+            background: linear-gradient(135deg, #00ffcc 60%, #009e8b 100%);
+            color: #222;
+        }
+        .signup-link {
+            background: rgba(0,255,204,0.13);
+            color: #00e6b3;
+            cursor: pointer;
+            text-decoration: none;
+            transition: .25s;
+        }
+        .signup-link:hover {
+            background: linear-gradient(135deg, #00ffcc 60%, #009e8b 100%);
+            color: #192139;
+        }
+        h1 {
+            color: #00ffcc;
+            text-align: center;
+            margin-bottom: 28px;
+            font-size: 36px;
+            font-weight: bold;
+        }
+        label {
+            margin-top: 13px;
+            margin-bottom: 7px;
+            display: block;
+            color: #99fff5;
+            font-weight: 500;
+            font-size: 15px;
+        }
+        input[type="text"], input[type="email"], input[type="password"], select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1.5px solid #00ffcc77;
+            background: #232946;
+            color: #00ffcc;
+            font-size: 16px;
+            margin-bottom: 7px;
+            outline: none;
+        }
+        input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus, select:focus {
+            border-color: #00ffaa;
+        }
+        button[type="submit"] {
+            width: 100%;
+            background: linear-gradient(90deg, #00ffcc,#009e8b 70%);
+            color: #232946;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            margin-top: 14px;
+            padding: 12px 0;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .25s;
+        }
+        button[type="submit"]:hover {
+            background: linear-gradient(90deg, #009e8b 60%, #00ffcc 100%);
+            color: #000;
+        }
+        .login-options {
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+        .login-options label { color: #00ffcc96; }
+        .login-options a {
+            color: #00ffcc;
+            text-decoration: none;
+        }
+        .login-options a:hover { text-decoration: underline; }
+        /* Popup */
+        .popup {
+            display: none;
+            position: fixed;
+            top:0; left:0; width:100vw; height:100vh;
+            background: rgba(18,35,60,0.82);
+            justify-content: center; align-items: center;
+            z-index: 999;
+        }
+        .popup-content {
+            background: #192139;
+            border-radius: 17px;
+            box-shadow: 0 6px 34px #00ffcc2a;
+            padding: 33px 32px 26px 32px;
+            width: 370px;
+            max-width: 92vw;
+            text-align: left;
+            position: relative;
+        }
+        .close-btn {
+            position: absolute; top: 13px; right: 18px;
+            font-size: 30px;
+            font-weight: bold;
+            color: #00ffcc;
+            background: none; border: none; cursor: pointer;
+        }
+        .close-btn:hover { color: #00b388; }
+        @media (max-width:580px){
+            .centered-box, .popup-content{padding:23px 8px 28px 8px;width:98vw;}
+        }
+    </style>
+</head>
+<body>
+    <div class="centered-box">
+        <h1>Student Attendance</h1>
+        <div class="header-row">
+            <span class="login-title">Login</span>
+            <a href="#" class="signup-link" id="showSignup">Sign Up</a>
+        </div>
+        <form id="loginForm">
+            <label for="loginEmail">Email or Roll Number</label>
+            <input id="loginEmail" type="text" placeholder="Enter your email or roll number" required>
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" placeholder="Enter password" required>
+            <div class="login-options">
+                <label><input type="checkbox"> Remember Me</label>
+                <a href="#" id="forgotLink">Forgot?</a>
+            </div>
+            <button type="submit">Login</button>
+        </form>
+    </div>
+    <!-- Signup Popup -->
+    <div class="popup" id="signupPopup">
+        <div class="popup-content">
+            <button class="close-btn" id="closeSignup">&times;</button>
+            <h2 style="color:#00ffcc;margin-bottom:18px;text-align:center;">Student Signup</h2>
+            <form id="signupForm">
+                <label for="signup-email">Email</label>
+                <input type="email" id="signup-email" placeholder="Enter your email" required>
+                <label for="roll">Roll Number</label>
+                <input type="text" id="roll" placeholder="Enter your roll number" required>
+                <label for="signup-course">Course</label>
+                <select id="signup-course" required>
+                    <option value="">Select Course</option>
+                    <option value="BCA">BCA</option>
+                    <option value="BBA">BBA</option>
+                    <option value="B.Com">B.Com</option>
+                    <option value="BA">BA</option>
+                </select>
+                <label for="signup-section">Section</label>
+                <select id="signup-section" required>
+                    <option value="">Select Section</option>
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                </select>
+                <label for="signup-year">Year</label>
+                <select id="signup-year" required>
+                    <option value="">Select Year</option>
+                    <option value="1">1st Year</option>
+                    <option value="2">2nd Year</option>
+                    <option value="3">3rd Year</option>
+                </select>
+                <label for="signup-password">Password</label>
+                <input type="password" id="signup-password" placeholder="Create password" required>
+                <label for="signup-confirm-password">Confirm Password</label>
+                <input type="password" id="signup-confirm-password" placeholder="Confirm password" required>
+                <button type="submit">Sign Up</button>
+            </form>
+        </div>
+    </div>
+    <!-- Optional Forgot Password (Mock) -->
+    <div class="popup" id="forgotPopup">
+        <div class="popup-content">
+            <button class="close-btn" id="closeForgot">&times;</button>
+            <h2 style="color:#00ffcc;text-align:center;">Forgot Password</h2>
+            <p>Enter your registered email:</p>
+            <input type="email" id="forgotEmail" placeholder="Email" required style="margin-bottom:13px;">
+            <button type="button" onclick="alert('Reset link sent (mock)!')">Send Reset Link</button>
+        </div>
+    </div>
+// POPUP LOGIC 
+<script>
+// POPUP LOGIC
+const signupPopup = document.getElementById('signupPopup');
+const showSignupBtn = document.getElementById('showSignup');
+const closeSignupBtn = document.getElementById('closeSignup');
+showSignupBtn.onclick = e => { e.preventDefault(); signupPopup.style.display = "flex"; }
+closeSignupBtn.onclick = () => { signupPopup.style.display = "none"; }
+const forgotPopup = document.getElementById('forgotPopup');
+const forgotLink = document.getElementById('forgotLink');
+const closeForgotBtn = document.getElementById('closeForgot');
+forgotLink.onclick = e => { e.preventDefault(); forgotPopup.style.display = "flex"; }
+closeForgotBtn.onclick = () => { forgotPopup.style.display = "none"; }
+window.onclick = e => {
+    if (e.target === signupPopup) signupPopup.style.display = "none";
+    if (e.target === forgotPopup) forgotPopup.style.display = "none";
+};
+
+// LOGIN LOGIC
+document.getElementById("loginForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var emailOrRoll = document.getElementById("loginEmail").value.trim().toLowerCase();
+    var password = document.getElementById("loginPassword").value;
+    var adminEmail = "admin@college.com";
+    var adminPass = "Admin@123";
+    // Corrected comparison
+    if (emailOrRoll === adminEmail && password === adminPass) {
+        window.location.href = "admin_setup.html";
+    } else {
+        let uploadedFiles = JSON.parse(localStorage.getItem('uploadedExcelFiles') || '[]');
+        let foundStudent = null;
+        function getStudentRollNo(stu) {
+            return stu.roll || stu.Roll || stu["Roll Number"] || stu["roll number"] || "";
+        }
+        for (let i = 0; i < uploadedFiles.length; i++) {
+            let students = uploadedFiles[i].data || [];
+            for (let j = 0; j < students.length; j++) {
+                let student = students[j];
+                if (
+                    (student.Email && student.Email.toLowerCase() === emailOrRoll) ||
+                    getStudentRollNo(student).toString().toLowerCase() === emailOrRoll
+                ) {
+                    foundStudent = {
+                        ...student,
+                        course: uploadedFiles[i].course,
+                        year: uploadedFiles[i].year,
+                        section: uploadedFiles[i].section
+                    };
+                    break;
+                }
+            }
+            if (foundStudent) break;
+        }
+        if (foundStudent) {
+            localStorage.setItem('currentStudent', JSON.stringify(foundStudent));
+            window.location.href = "student_dashboard.html";
+        } else {
+            alert("Invalid login credentials or student not found!");
+        }
+    }
+});
+
+// SIGNUP LOGIC (only demo, localStorage save logic add kar sakte hain)
+document.getElementById("signupForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = document.getElementById("signup-email").value;
+    var roll = document.getElementById("roll").value;
+    var course = document.getElementById("signup-course").value;
+    var section = document.getElementById("signup-section").value;
+    var year = document.getElementById("signup-year").value;
+    var pass = document.getElementById("signup-password").value;
+    var cpass = document.getElementById("signup-confirm-password").value;
+    if (pass !== cpass) {
+        alert("Passwords do not match!");
+        return;
+    }
+    alert("Signup successful!\nSection: " + section);
+    signupPopup.style.display = "none";
+    // Yahan aap signup data save karne ka logic likh sakte hain (localStorage ya backend)
+});
+</script>
+</body>
+</html>

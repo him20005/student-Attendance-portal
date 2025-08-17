@@ -1,0 +1,214 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #1e1e2f, #3a3a6a);
+    margin: 0;
+}
+
+.login-box {
+    background: rgba(20, 20, 35, 0.85);
+    padding: 30px 28px;
+    border-radius: 14px;
+    width: 340px;
+    box-shadow: 0 12px 30px rgba(0, 255, 204, 0.35);
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+.login-box h1 {
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.85rem;
+    margin-bottom: 18px;
+    color: #00ffcc;
+    letter-spacing: 1.2px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 12px 14px;
+    margin: 12px 0 18px 0;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #27294d;
+    color: white;
+    outline: none;
+    transition: background 0.25s ease-in-out;
+}
+
+.login-box input::placeholder {
+    color: #99ffdf;
+    font-style: italic;
+}
+
+.login-box input:focus {
+    background: #3a3c6f;
+    box-shadow: 0 0 8px #00ffccaa;
+}
+
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.login-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+    color: #a0fff3;
+}
+
+.login-options input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    accent-color: #00ffcc;
+    cursor: pointer;
+}
+
+.login-options a {
+    color: #00ffd0;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.login-options a:hover {
+    text-decoration: underline;
+    color: #00b389;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 12px 0;
+    background: linear-gradient(90deg, #00ffcc 55%, #008f8c 100%);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 17px;
+    color: #0f1a18;
+    box-shadow: 0 6px 15px #00ffc0aa;
+    transition: background 0.3s ease, transform 0.15s ease;
+}
+
+.login-box button:hover {
+    background: linear-gradient(90deg, #00ccaa 55%, #005f5d 100%);
+    transform: scale(1.07);
+    color: white;
+}
+
+/* Fade In Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Popup Background */
+.popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+/* Popup Box */
+.popup-content {
+    background: #121229;
+    color: #e0fff7;
+    padding: 30px 28px;
+    border-radius: 16px;
+    width: 350px;
+    max-width: 92vw;
+    text-align: left;
+    box-shadow: 0 8px 38px rgba(0, 255, 204, 0.5);
+    position: relative;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* Popup Headings */
+.popup-content h1,
+.popup-content h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #00ffcc;
+    font-weight: 700;
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+}
+
+/* Popup Close Button */
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    font-size: 26px;
+    color: #00ffcc;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.25s ease;
+    user-select: none;
+}
+
+.close-btn:hover {
+    color: #ffffff;
+}
+
+/* Inputs and Select inside popup - unified style */
+.popup-content input,
+.popup-content select {
+    width: 100%;
+    padding: 12px 15px;
+    margin-top: 4px;
+    margin-bottom: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #2c2f59;
+    color: #c5f2e5;
+    font-size: 15px;
+    outline: none;
+    transition: background 0.2s ease;
+}
+
+.popup-content input::placeholder,
+.popup-content select::placeholder {
+    color: #a1f0d4;
+    font-style: italic;
+}
+
+.popup-content input:focus,
+.popup-content select:focus {
+    background: #3a3e8a;
+    box-shadow: 0 0 10px #00ffc084;
+}
+
+/* Optional: Change cursor and appearance for selects (for better UX) */
+.popup-content select {
+    cursor: pointer;
+}
+
+/* Specific style for signup section select */
+#signup-section {
+    /* Inherits styles from .popup-content select */
+}
