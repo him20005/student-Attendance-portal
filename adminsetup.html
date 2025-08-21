@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Setup</title>
+    <style>
+        body {
+            background: #14182a;
+            color: #00ffcc;
+            display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        .setup-box {
+            background: #232946;
+            border-radius: 18px;
+            box-shadow: 0 8px 45px #00ffcc33;
+            padding: 38px 45px 30px 45px;
+            text-align: center;
+            min-width: 350px;
+        }
+        h2 { color: #00ffcc; margin-bottom: 25px; letter-spacing:1px;}
+        label { display:block; margin-bottom:7px; font-weight:600; }
+        select {
+            width:100%; padding:11px 15px; border-radius:8px;
+            border:1.5px solid #00ffcc77; margin-bottom:14px;
+            background:#192139; color:#00ffcc; font-size:15px;
+        }
+        button {
+            margin-top: 16px;
+            padding: 12px 30px;
+            font-size: 16px;
+            background: linear-gradient(90deg,#00ffcc 55%,#008f8c 100%);
+            color: #151a23;
+            border: none;
+            border-radius: 8px;
+            font-weight:700;
+            cursor:pointer;
+            box-shadow:0 2px 8px #00ffc080;
+            transition: .2s;
+        }
+        button:hover { background: linear-gradient(90deg,#00ccaa,#005f5d);}
+        /* PopUp */
+        .popup-bg {
+            display: none; position:fixed; top:0; left:0; width:100%; height:100%;
+            background:rgba(0,0,0,0.66); justify-content: center; align-items:center; z-index:999;
+        }
+        .popup-content {
+            background: #161830; color: #aaffee; border-radius:16px;
+            width:330px; padding:28px 22px 28px 22px; text-align:center;
+            box-shadow: 0 7px 32px #00ffcc55; position: relative;
+        }
+        .close-btn {
+            position:absolute; right:20px; top:7px; font-size:26px;
+            color:#00ffcb; background:none; border:none; cursor:pointer;
+        }
+        .file-input {
+            width:90%; margin:19px 0 22px 0; padding:10px;
+            border-radius:8px; background:#232946; color:#00ffcc; border:none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="setup-box">
+    <h2>Admin Setup</h2>
+    <form id="setupForm">
+        <label for="course">Course</label>
+        <select id="course" required>
+            <option value="">Select Course</option>
+            <option value="BCA">BCA</option>
+            <option value="BBA">BBA</option>
+        </select>
+        <label for="year">Year</label>
+        <select id="year" required>
+            <option value="">Select Year</option>
+            <option value="1">1st Year</option>
+            <option value="2">2nd Year</option>
+            <option value="3">3rd Year</option>
+        </select>
+        <label for="section">Section</label>
+        <select id="section" required>
+            <option value="">Select Section</option>
+            <option value="A">A</option>
+        </select>
+        <button type="submit">Nice, Done!</button>
+    </form>
+</div>
+
+<!-- PopUp for Upload -->
+<div class="popup-bg" id="uploadPopup">
+    <div class="popup-content">
+        <button class="close-btn" id="closePopup" title="Close">&times;</button>
+        <h3>Upload Excel File</h3>
+        <input class="file-input" type="file" id="fileInput" accept=".xlsx,.xls">
+        <button id="uploadBtn">Upload</button>
+        <div id="uploadMsg" style="margin-top:10px;color:#90ffd0;font-size:15px;"></div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+<script>
+    // Step 2: Firebase config and initialization
+const firebaseConfig = {
+  apiKey: "AIzaSyC2wONbYIeFzFP7Ial5FQymRTlPJXGsYg8",
+  authDomain: "attandance2025-602f2.firebaseapp.com",
+  projectId: "attandance2025-602f2",
+  storageBucket: "attandance2025-602f2.firebasestorage.app",
+  messagingSenderId: "923031883195",
+  appId: "1:923031883195:web:b455ef406382fa7336089e",
+  measurementId: "G-29RF2KG437"
+};    firebase.initializeApp(firebaseConfig);
+    const firestore = firebase.firestore();
+
+    // UI elements
+    const setupForm = document.getElementById('setupForm');
+    const uploadPopup = document.getElementById('uploadPopup');
+    const closePopup = document.getElementById('closePopup');
+    const fileInput = document.getElementById('fileInput');
+    const uploadBtn = document.getElementById('uploadBtn');
+    const uploadMsg = document.getElementById('uploadMsg');
+
+    let course, year, section;
+
+    // Show upload popup after form submit
+    setupForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        course = document.getElementById('course').value;
+        year = document.getElementById('year').value;
+        section = document.getElementById('section').value;
+        uploadPopup.style.display = "flex";
+    });
+
+    // Close upload popup
+    closePopup.onclick = () => { uploadPopup.style.display = "none"; };
+
+    // Upload button click handler
+    uploadBtn.onclick = async () => {
+        if (!fileInput.files.length) {
+            uploadMsg.textContent = "Please select an Excel file to upload.";
+            return;
+        }
+        
+        const file = fileInput.files[0];
+        const reader = new FileReader();
+
+        reader.onload = async function(e) {
+            const data = new Uint8Array(e.target.result);
+            const workbook = XLSX.read(data, { type: 'array' });
+            const sheet = workbook.Sheets[workbook.SheetNames[0]];
+            const jsonData = XLSX.utils.sheet_to_json(sheet);
+
+            try {
+                console.log("Started uploading to Firestore...");
+                
+                await firestore.collection('uploads').add({
+                    name: file.name,
+                    data: jsonData,
+                    uploadTime: Date.now(),
+                    course: course,
+                    year: year,
+                    section: section
+                });
+
+                console.log("Upload successful!");
+                uploadMsg.textContent = "File uploaded and saved to database successfully!";
+                setTimeout(() => {
+                    uploadPopup.style.display = "none";
+                    window.location.href = "admin_files.html";
+                }, 1000);
+            } catch (error) {
+                console.error("Upload to Firestore failed:", error);
+                uploadMsg.textContent = "Upload failed: " + error.message;
+            }
+        };
+
+        reader.readAsArrayBuffer(file);
+    };
+</script>
+
+</body>
+</html>
